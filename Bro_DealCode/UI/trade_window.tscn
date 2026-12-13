@@ -1,0 +1,209 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://Bro_DealCode/UI/TradeWindow.cs" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="Panel_window"]
+bg_color = Color(0.068, 0.108, 0.143, 1)
+border_width_left = 2
+border_width_right = 2
+border_width_top = 2
+border_width_bottom = 2
+border_color = Color(0.7, 0.53, 0.29, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_left = 16
+corner_radius_bottom_right = 16
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 12
+
+[sub_resource type="StyleBoxFlat" id="Panel_mine"]
+bg_color = Color(0.17, 0.155, 0.13, 1)
+border_width_left = 2
+border_width_right = 2
+border_width_top = 2
+border_width_bottom = 2
+border_color = Color(0.96, 0.8, 0.49, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_left = 10
+corner_radius_bottom_right = 10
+content_margin_left = 12.0
+content_margin_right = 12.0
+content_margin_top = 12.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxFlat" id="Panel_theirs"]
+bg_color = Color(0.07, 0.18, 0.2, 1)
+border_width_left = 2
+border_width_right = 2
+border_width_top = 2
+border_width_bottom = 2
+border_color = Color(0.49, 0.86, 0.82, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_left = 10
+corner_radius_bottom_right = 10
+content_margin_left = 12.0
+content_margin_right = 12.0
+content_margin_top = 12.0
+content_margin_bottom = 12.0
+
+[node name="TradeWindow" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.65)
+
+[node name="Window" type="PanelContainer" parent="."]
+theme_override_styles/panel = SubResource("Panel_window")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -440.0
+offset_top = -300.0
+offset_right = 440.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="Window"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 16
+
+[node name="MainLayout" type="VBoxContainer" parent="Window/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="Window/Margin/MainLayout"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Window/Margin/MainLayout/Header"]
+theme_override_colors/font_color = Color(0.96, 0.8, 0.49, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "RELIC TRADING"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 26
+
+[node name="CloseButton" type="Button" parent="Window/Margin/MainLayout/Header"]
+custom_minimum_size = Vector2(38, 38)
+tooltip_text = "Close the window without cancelling the trade"
+unique_name_in_owner = true
+layout_mode = 2
+text = "X"
+
+[node name="Separator" type="HSeparator" parent="Window/Margin/MainLayout"]
+layout_mode = 2
+
+[node name="Sections" type="HBoxContainer" parent="Window/Margin/MainLayout"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="PlayersPanel" type="VBoxContainer" parent="Window/Margin/MainLayout/Sections"]
+theme_override_constants/separation = 10
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PlayersTitle" type="Label" parent="Window/Margin/MainLayout/Sections/PlayersPanel"]
+theme_override_colors/font_color = Color(0.96, 0.8, 0.49, 1)
+layout_mode = 2
+text = "PLAYERS"
+
+[node name="PlayerList" type="VBoxContainer" parent="Window/Margin/MainLayout/Sections/PlayersPanel"]
+theme_override_constants/separation = 10
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="InvitesTitle" type="Label" parent="Window/Margin/MainLayout/Sections/PlayersPanel"]
+theme_override_colors/font_color = Color(0.96, 0.8, 0.49, 1)
+layout_mode = 2
+text = "INVITATIONS"
+
+[node name="InviteList" type="VBoxContainer" parent="Window/Margin/MainLayout/Sections/PlayersPanel"]
+layout_mode = 2
+size_flags_vertical = 2
+
+[node name="TradePanel" type="VBoxContainer" parent="Window/Margin/MainLayout/Sections"]
+size_flags_stretch_ratio = 1.5
+theme_override_constants/separation = 10
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TradeTitle" type="Label" parent="Window/Margin/MainLayout/Sections/TradePanel"]
+theme_override_colors/font_color = Color(0.96, 0.8, 0.49, 1)
+layout_mode = 2
+text = "TRADE OFFER"
+
+[node name="Offers" type="HBoxContainer" parent="Window/Margin/MainLayout/Sections/TradePanel"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="MyOffer" type="PanelContainer" parent="Window/Margin/MainLayout/Sections/TradePanel/Offers"]
+theme_override_styles/panel = SubResource("Panel_mine")
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MyOfferLabel" type="Label" parent="Window/Margin/MainLayout/Sections/TradePanel/Offers/MyOffer"]
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+theme_override_colors/font_color = Color(0.96, 0.8, 0.49, 1)
+theme_override_font_sizes/font_size = 19
+layout_mode = 2
+text = "YOUR RELIC"
+
+[node name="TheirOffer" type="PanelContainer" parent="Window/Margin/MainLayout/Sections/TradePanel/Offers"]
+theme_override_styles/panel = SubResource("Panel_theirs")
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TheirOfferLabel" type="Label" parent="Window/Margin/MainLayout/Sections/TradePanel/Offers/TheirOffer"]
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+theme_override_colors/font_color = Color(0.49, 0.86, 0.82, 1)
+theme_override_font_sizes/font_size = 19
+layout_mode = 2
+text = "THEIR RELIC"
+
+[node name="StatusLabel" type="Label" parent="Window/Margin/MainLayout/Sections/TradePanel"]
+custom_minimum_size = Vector2(0, 54)
+vertical_alignment = 1
+layout_mode = 2
+text = "Select a player to begin trading."
+autowrap_mode = 3
+
+[node name="Actions" type="HBoxContainer" parent="Window/Margin/MainLayout"]
+layout_mode = 2
+alignment = 2
+theme_override_constants/separation = 10
+
+[node name="CancelButton" type="Button" parent="Window/Margin/MainLayout/Actions"]
+custom_minimum_size = Vector2(158, 40)
+layout_mode = 2
+text = "CANCEL"
+
+[node name="ConfirmButton" type="Button" parent="Window/Margin/MainLayout/Actions"]
+custom_minimum_size = Vector2(158, 40)
+layout_mode = 2
+text = "CONFIRM"

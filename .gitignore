@@ -1,0 +1,33 @@
+# Godot and .NET build output
+.godot/
+bin/
+obj/
+android/
+publish/
+packages/
+Properties/
+.editorconfig
+*.pdb
+*.pck
+*.zip
+
+# Local machine and editor settings
+/Directory.Build.props
+/local.props
+.idea/
+.vs/
+.vscode/
+*.user
+*.DotSettings
+*.DotSettings.user
+*.log
+.DS_Store
+
+# Private working notes, local tools and decompiled game references
+/AGENTS.md
+/.agents/
+/.codex/
+/.aws/
+/[Rr]esearch/
+.env
+.env.*

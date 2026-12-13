@@ -1,0 +1,97 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://Bro_DealCode/UI/TradeButton.cs" id="1_trade"]
+
+[sub_resource type="Shader" id="Shader_trade"]
+code = "shader_type canvas_item;
+
+uniform float v = 1.0;
+
+void fragment() {
+    COLOR.rgb *= v;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_trade"]
+resource_local_to_scene = true
+shader = SubResource("Shader_trade")
+shader_parameter/v = 1.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_trade"]
+bg_color = Color(0.09, 0.16, 0.2, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.93, 0.76, 0.42, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 2
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_invite"]
+bg_color = Color(0.76, 0.16, 0.11, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.89, 0.62, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="TradeButton" type="MarginContainer"]
+custom_minimum_size = Vector2(80, 80)
+mouse_filter = 0
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_bottom = 8
+script = ExtResource("1_trade")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Icon" type="Label" parent="Control"]
+material = SubResource("ShaderMaterial_trade")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -37.0
+offset_top = -21.0
+offset_right = 37.0
+offset_bottom = 21.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(37, 21)
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.89, 0.62, 1)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBox_trade")
+text = "TRADE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="InviteBadge" type="Label" parent="Control"]
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -24.0
+offset_top = -5.0
+offset_bottom = 19.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBox_invite")
+text = "!"
+horizontal_alignment = 1
+vertical_alignment = 1

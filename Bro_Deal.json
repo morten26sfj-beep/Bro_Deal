@@ -1,0 +1,14 @@
+﻿{
+  "id": "Bro_Deal",
+  "name": "Bro_Deal",
+  "author": "Tindeland",
+  "description": "Trade relics one-for-one with another player outside combat. Both players must confirm. Character-specific relics require matching characters, and duplicate relics are blocked.",
+  "version": "v0.1.0-alpha",
+  "min_game_version": "0.107.0",
+  "has_pck": true,
+  "has_dll": true,
+  "dependencies": [
+    {"id": "BaseLib", "min_version": "3.4.9"}
+  ],
+  "affects_gameplay": true
+}
