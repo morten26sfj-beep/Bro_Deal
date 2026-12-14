@@ -14,6 +14,8 @@ public class BroDeal
     {
         GD.Print("[Bro_Deal] Mod initialized!");
 
+        Godot.Bridge.ScriptManagerBridge.LookupScriptsInAssembly(typeof(BroDeal).Assembly);
+
         _harmony = new Harmony("Tindeland.Bro_Deal");
         _harmony.PatchAll();
 

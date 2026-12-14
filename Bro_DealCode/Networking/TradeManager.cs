@@ -5,11 +5,13 @@ using System.Linq;
 using System.Threading.Tasks;
 using BaseLib.Abstracts;
 using Godot;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Multiplayer;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Relics;
 using MegaCrit.Sts2.Core.Multiplayer.Game;
 using MegaCrit.Sts2.Core.Platform;
 using MegaCrit.Sts2.Core.Rooms;
@@ -143,7 +145,10 @@ public static class TradeManager
                _runState.Players.Count > 1 &&
                RunManager.Instance.RunLobby?.Players.Count > 1 &&
                RunManager.Instance.NetService.IsConnected &&
-               _tradeRoom is not null and not CombatRoom &&
+               !CombatManager.Instance.IsInProgress &&
+               _tradeRoom != null &&
+               // Combat also stops on defeat. Only victory marks the room pre-finished.
+               (_tradeRoom is not CombatRoom combat || combat.IsPreFinished) &&
                ReferenceEquals(_tradeRoom, _runState.CurrentRoom);
     }
 
@@ -658,7 +663,7 @@ public static void HandleMessage(ulong networkSenderId, TradeMessage message)
         if (!localPlayer.Relics.Contains(relic))
             throw new InvalidOperationException("You do not own this relic.");
 
-        if (!relic.IsTradable)
+        if (!CanTradeRelic(relic))
             throw new InvalidOperationException("This relic cannot be traded.");
 
         ulong targetPlayerId =
@@ -900,8 +905,11 @@ public static void HandleMessage(ulong networkSenderId, TradeMessage message)
             exchange.One, exchange.Two, broadcast));
     }
 
+    private static bool CanTradeRelic(RelicModel relic) =>
+        relic is not MiniatureTent && relic.IsTradable;
+
     private static bool CanReceive(Player recipient, RelicModel relic) =>
-        relic.IsTradable && !recipient.Relics.Any(r => r.Id == relic.Id) &&
+        CanTradeRelic(relic) && !recipient.Relics.Any(r => r.Id == relic.Id) &&
         (recipient.Character.Id == relic.Owner.Character.Id ||
          !ModelDb.AllCharacters.Any(c => c.RelicPool.AllRelicIds.Contains(relic.Id)));
 

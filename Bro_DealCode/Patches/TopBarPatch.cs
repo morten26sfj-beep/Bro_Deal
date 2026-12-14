@@ -1,5 +1,7 @@
 
 using Godot;
+using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Entities.Multiplayer;
 using MegaCrit.Sts2.Core.Multiplayer.Game.Lobby;
 using HarmonyLib;
@@ -40,6 +42,7 @@ internal static class TopBarPatch
         _topBar.TreeExiting += DetachTopBar;
         RunManager.Instance.RoomEntered += OnRoomChanged;
         RunManager.Instance.RoomExited += OnRoomChanged;
+        CombatManager.Instance.CombatEnded += OnCombatEnded;
 
         var container = __instance.GetNodeOrNull<HBoxContainer>(
             "RightAlignedStuff");
@@ -113,6 +116,7 @@ internal static class TopBarPatch
     {
         RunManager.Instance.RoomEntered -= OnRoomChanged;
         RunManager.Instance.RoomExited -= OnRoomChanged;
+        CombatManager.Instance.CombatEnded -= OnCombatEnded;
         if (_topBar != null && GodotObject.IsInstanceValid(_topBar))
             _topBar.TreeExiting -= DetachTopBar;
         if (_tradeButton != null && GodotObject.IsInstanceValid(_tradeButton))
@@ -123,6 +127,8 @@ internal static class TopBarPatch
         _tradeButton = null;
         _topBar = null;
     }
+
+    private static void OnCombatEnded(CombatRoom room) => UpdateTradeButtonVisibility();
 
     private static void OnRoomChanged()
     {
